@@ -1,0 +1,218 @@
+{
+  "id": "brave_explorer",
+  "title": "The Brave Explorer",
+  "grade": 3,
+  "theme": "adventure",
+  "description": "Maya finds a mysterious map in her grandmother's attic and follows it to a hidden cave in the forest. Along the way, she must cross a wobbly bridge, solve a riddle, and discover a treasure that's more valuable than gold.",
+  "hint_budget": 4,
+  "scenes": [
+    {
+      "scene": 1,
+      "intro_text": "Maya loved visiting her grandmother's old house in the countryside. One rainy afternoon, she climbed the creaky stairs to the attic and found a dusty wooden box hidden behind a stack of books.",
+      "blank_text": "Inside the box was a rolled-up piece of paper. It was yellow and worn, but still {BLANK}. Maya could bend it open without it tearing apart.",
+      "target_concept": "Describing a physical property of an old but usable object",
+      "options": [
+        {
+          "word": "flexible",
+          "type": "correct",
+          "hint": "Something flexible can bend easily without breaking — like a rubber band or a yoga teacher touching their toes!",
+          "outcome": "Maya carefully unrolled the flexible old paper. It bent and curved in her hands without cracking or tearing. It was a map! Faded lines showed a path through the forest behind Grandma's house, ending at a drawing of a cave with a star inside.",
+          "transition": "Maya's heart raced. She grabbed her backpack and headed outside."
+        },
+        {
+          "word": "furious",
+          "type": "wrong",
+          "hint": "Furious means extremely angry — like when someone knocks over your tower of blocks right before you finish it!",
+          "outcome": "Maya unrolled the furious paper and — wait. The paper just lay there. It wasn't angry at all! Paper can't be furious. It doesn't have feelings! Maya laughed at herself. She needed a word that describes how the paper FEELS to touch, not an emotion.",
+          "learn_note": "Furious describes a strong feeling (emotion). We need a word that describes what the paper is like physically."
+        },
+        {
+          "word": "valuable",
+          "type": "close",
+          "hint": "Valuable means worth a lot — like a gold coin or a family photo that can't be replaced.",
+          "outcome": "The paper was definitely valuable — it was an old treasure map! But 'valuable' doesn't explain why Maya could bend it open without it tearing. Something valuable could be stiff as a board or soft as silk. She needed a more specific word for how the paper moved in her hands.",
+          "learn_note": "Valuable describes how much something is WORTH. We need a word that describes how the paper BENDS — its physical quality."
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "intro_text": "Maya followed the map's dotted trail into the forest. The trees grew taller and closer together. Strange bird calls echoed above her.",
+      "blank_text": "She tried to {BLANK} every landmark along the path — the twisted oak tree, the rock shaped like a bear, the stream with the red stones — so she could find her way home later.",
+      "target_concept": "Remembering/identifying things you've seen before",
+      "options": [
+        {
+          "word": "recognize",
+          "type": "correct",
+          "hint": "Recognize means to see something and know what it is because you've seen it before — like recognizing your friend's face in a crowd.",
+          "outcome": "Maya made a mental list of landmarks she could recognize on the way back. 'Twisted oak, bear rock, red stream,' she repeated to herself. If she could recognize these on the return trip, she'd never get lost!",
+          "transition": "The path led to a narrow canyon. A rope bridge stretched across it, swaying in the wind."
+        },
+        {
+          "word": "examine",
+          "type": "close",
+          "hint": "Examine means to look at something very closely and carefully — like a doctor examining a patient or a detective examining a clue.",
+          "outcome": "Maya stopped to examine every single landmark. She stared at the twisted oak tree for five whole minutes, studying every knot and branch. Then she examined a rock for another five minutes. At this rate, it would be midnight before she reached the cave! Examine means to study something closely — but she didn't need to inspect every detail, just remember the big picture.",
+          "learn_note": "Examine means to study closely. Recognize means to remember and identify. Maya needs to REMEMBER landmarks, not study them like a scientist."
+        },
+        {
+          "word": "scatter",
+          "type": "wrong",
+          "hint": "Scatter means to throw or spread things in many directions — like scattering seeds in a garden or papers blowing in the wind.",
+          "outcome": "Maya tried to scatter every landmark along the path and — WHOOSH — the twisted oak tree definitely did NOT go flying in all directions! You can't scatter a tree! Scatter means to spread things around, not to remember them. The forest looked at Maya like she was being ridiculous.",
+          "learn_note": "Scatter means to spread things apart. It's an action you do TO things, not something you do with your brain. Recognizing happens in your mind!"
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "intro_text": "Maya reached the rope bridge. It hung over a deep canyon with a river rushing far below. The wooden planks looked old, and some were missing.",
+      "blank_text": "Looking down at the swirling water made Maya {BLANK}. Her stomach fluttered and her hands started to shake. But the map said the cave was on the other side.",
+      "target_concept": "Identifying an emotion (fear/anxiety)",
+      "options": [
+        {
+          "word": "nervous",
+          "type": "correct",
+          "hint": "When you feel nervous, your stomach might flutter, your hands might shake, and your heart beats faster — like right before a big test or a school play.",
+          "outcome": "Maya felt nervous, but she took a deep breath. 'One step at a time,' she told herself. She gripped the ropes tightly and placed one foot on the first plank. It creaked but held. Then another step. And another. Her nervousness didn't go away, but she kept going anyway.",
+          "transition": "Halfway across, Maya heard a sound from the cave entrance on the other side. Something was moving in there!"
+        },
+        {
+          "word": "furious",
+          "type": "wrong",
+          "hint": "Furious means extremely angry — like when someone cheats in a game or breaks a promise.",
+          "outcome": "Maya felt FURIOUS at the bridge! She stomped onto it yelling, 'HOW DARE YOU BE SO WOBBLY!' The bridge swung wildly back and forth. A bird stared at her from a nearby tree, very confused. Being furious means being super angry — but Maya wasn't angry, she was scared! Yelling at a bridge is definitely not going to help.",
+          "learn_note": "Furious = extremely angry. Nervous = worried and scared. Maya's stomach is fluttering and her hands are shaking — those are signs of fear, not anger!"
+        },
+        {
+          "word": "pleasant",
+          "type": "close",
+          "hint": "Pleasant means nice, enjoyable, and agreeable — like a pleasant afternoon in the park or a pleasant surprise.",
+          "outcome": "Looking down made Maya feel... pleasant? She smiled happily at the terrifying drop and the jagged rocks below? No way! There is nothing pleasant about a rickety bridge over a canyon! Pleasant means something feels nice and enjoyable. Maya's shaking hands and fluttering stomach are the OPPOSITE of pleasant.",
+          "learn_note": "Pleasant means enjoyable and nice. It's actually close to the OPPOSITE of what Maya feels here. Her body is telling her she's scared — shaking hands and a fluttering stomach are signs of being nervous, not comfortable!"
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "intro_text": "Maya made it across the bridge and crept toward the cave entrance. Inside, she could see faint markings on the walls — drawings of animals, trees, and strange symbols. This cave had been visited before, long ago.",
+      "blank_text": "She knelt down to {BLANK} the ancient drawings more closely. She leaned in, tilted her head, and traced the shapes with her finger without touching the wall.",
+      "target_concept": "Looking at something carefully and closely",
+      "options": [
+        {
+          "word": "examine",
+          "type": "correct",
+          "hint": "Examine means to look at something very closely and carefully — like a detective with a magnifying glass studying a clue.",
+          "outcome": "Maya examined the drawings with care. She noticed tiny details she would have missed with just a quick glance — one symbol looked like a key, another like a door. Together they seemed to form a message! 'Examine what is hidden, and the path reveals itself,' she whispered, reading the symbols.",
+          "transition": "The message made Maya look more carefully at the cave wall. Was there something hidden here?"
+        },
+        {
+          "word": "describe",
+          "type": "close",
+          "hint": "Describe means to tell someone what something is like using words — like describing your favorite animal to a friend who hasn't seen it.",
+          "outcome": "Maya tried to describe the drawings, talking out loud: 'There's a squiggly line, and a circle, and some dots...' But she was alone! There was nobody to describe them to. And describing them out loud wasn't the same as looking closely. She was using her mouth when she needed to use her eyes. Maybe she needed a word about LOOKING, not TALKING.",
+          "learn_note": "Describe means to explain something using words. Examine means to look closely. Maya needs to LOOK at the drawings carefully, not talk about them."
+        },
+        {
+          "word": "attract",
+          "type": "wrong",
+          "hint": "Attract means to pull something toward you — like a magnet attracts metal, or a bright light attracts moths at night.",
+          "outcome": "Maya tried to attract the ancient drawings, but they were painted on a cave wall. They didn't budge! You can't pull drawings toward you — they're stuck to the rock! Attract means to pull things closer, like a magnet. She needed a word about LOOKING at things carefully, not pulling them.",
+          "learn_note": "Attract means to draw something toward you. It doesn't have anything to do with looking at something carefully!"
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "intro_text": "Following the hidden message, Maya pressed a loose stone in the wall. A small compartment swung open, revealing a leather pouch covered in dust.",
+      "blank_text": "Maya {BLANK} that the pouch would contain gold coins or jewels, like in the adventure books she loved to read.",
+      "target_concept": "Making a guess about what will happen next based on past experience",
+      "options": [
+        {
+          "word": "predicted",
+          "type": "correct",
+          "hint": "Predict means to make a smart guess about what will happen next, based on what you already know — like predicting it will rain because you see dark clouds.",
+          "outcome": "Maya predicted treasure because that's what always happened in her books. She reached inside the pouch eagerly... but instead of gold, she found a small, leather-bound notebook filled with handwriting she recognized. It was her grandmother's!",
+          "transition": "Maya's eyes went wide. Her grandmother had been here before — decades ago!"
+        },
+        {
+          "word": "persuaded",
+          "type": "close",
+          "hint": "Persuade means to convince someone to do something or believe something — like persuading your parents to let you stay up late.",
+          "outcome": "Maya persuaded that the pouch would contain gold? That doesn't quite work. She can't convince a pouch to have gold in it! Persuade needs a person you're talking to. You persuade SOMEONE. You predict SOMETHING. Maya is making a guess inside her own head, not trying to convince anybody.",
+          "learn_note": "Persuade means to convince a person. Predict means to make a guess about the future. Maya is guessing what's inside — she's not trying to convince anyone."
+        },
+        {
+          "word": "irritated",
+          "type": "wrong",
+          "hint": "Irritated means mildly annoyed — like when a mosquito keeps buzzing near your ear or someone taps their pencil during a test.",
+          "outcome": "Maya irritated that the pouch would contain gold? That makes no sense at all! You can't 'irritate' that something will happen. Irritated is a feeling — like being annoyed. Maya was actually excited, not annoyed! She needed a word about GUESSING, not FEELING.",
+          "learn_note": "Irritated is a feeling (being annoyed). Predicted is a thinking word (making a guess). They're completely different types of words!"
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "intro_text": "Maya opened the notebook. Inside were sketches of the cave, the bridge, and the forest — drawn by her grandmother as a young girl! A note on the first page read: 'To whoever finds this — I hope the journey was the real treasure.'",
+      "blank_text": "Maya felt a wave of {BLANK} wash over her. She had hoped for gold, but an empty pouch would have been better than... a notebook? But as she read more, she began to change her mind.",
+      "target_concept": "Feeling let down when expectations aren't met",
+      "options": [
+        {
+          "word": "disappointment",
+          "type": "correct",
+          "hint": "Disappointed means feeling sad because something didn't turn out the way you hoped — like expecting a snow day and then having to go to school.",
+          "outcome": "Maya felt disappointed at first. No gold? No jewels? Just an old notebook? But as she turned the pages, she found sketches of the same landmarks she had passed — the twisted oak, the bear rock, the red stream. Her grandmother had walked this exact path! The disappointment slowly melted into something warmer.",
+          "transition": "On the last page, Maya found something that changed everything."
+        },
+        {
+          "word": "slumber",
+          "type": "wrong",
+          "hint": "Slumber means to sleep — a peaceful, quiet kind of sleep, like slumbering through a long winter night.",
+          "outcome": "A wave of slumber washed over Maya and she fell asleep right there in the cave! ZZZzzzzz... She started snoring next to the ancient drawings. The cave bat hanging above her looked very concerned. Finding a notebook isn't exactly a lullaby! Slumber means sleep — Maya needs a word about how she FEELS about the notebook, not a nap.",
+          "learn_note": "Slumber means sleep. Disappointment means sadness when things don't go as hoped. Very different things — one happens in your bed, the other happens in your heart!"
+        },
+        {
+          "word": "experience",
+          "type": "close",
+          "hint": "Experience means something that happens to you, or the knowledge you gain from things you've done — like having experience riding a bike.",
+          "outcome": "A wave of experience washed over Maya? That's a little odd. You don't feel a sudden wave of experience — experience is something you build up slowly over time, through doing things again and again. Maya is feeling something right NOW, in this moment, about the notebook not being what she expected.",
+          "learn_note": "Experience is something you gain over time from things you do. Disappointment is a feeling you have in a specific moment. Maya is having a FEELING right now, not gaining years of wisdom!"
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "intro_text": "On the last page of the notebook, Maya found a message in her grandmother's handwriting: 'The best treasures are the ones that connect us to the people we love. If you found this, come tell me about your adventure — I've been waiting to share mine.'",
+      "blank_text": "Maya realized this notebook was more {BLANK} than any gold or jewels could ever be. It was a piece of her grandmother's history — a story waiting to be shared.",
+      "target_concept": "Understanding that something has great worth beyond money",
+      "options": [
+        {
+          "word": "valuable",
+          "type": "correct",
+          "hint": "Valuable means worth a lot. Something can be valuable because it costs a lot of money, OR because it means a lot to someone's heart — like a family photo or a handmade gift.",
+          "outcome": "Maya hugged the notebook to her chest. It was more valuable than a hundred gold coins! It connected her to her grandmother's childhood adventures. She couldn't wait to run home and ask Grandma about every single page. THAT was the real treasure — not gold, but a story to share together.",
+          "transition": null
+        },
+        {
+          "word": "typical",
+          "type": "wrong",
+          "hint": "Typical means normal and expected — like a typical school day or typical weather for summer.",
+          "outcome": "The notebook was more typical than gold? That would mean it was MORE ordinary and boring! That's the opposite of what Maya means. She thinks the notebook is SPECIAL, not normal! Finding your grandmother's secret adventure diary in a hidden cave is definitely not typical.",
+          "learn_note": "Typical means ordinary and expected. Valuable means worth a lot. Maya thinks this notebook is extraordinary and precious — the opposite of typical!"
+        },
+        {
+          "word": "similar",
+          "type": "close",
+          "hint": "Similar means almost the same as something else but not exactly — like how a lemon and a lime are similar fruits.",
+          "outcome": "More similar than gold? Similar to what? This word needs something to compare TO — you can't just be 'similar' by yourself. 'The notebook was similar to gold' would work as a comparison, but that's not what the sentence is saying. Maya needs a word that describes how much the notebook is WORTH to her.",
+          "learn_note": "Similar means 'like something else' — it's a comparison word that needs two things. Valuable stands on its own to describe how much something is worth."
+        }
+      ]
+    }
+  ],
+  "ending": {
+    "perfect_score": "Maya raced back across the bridge (much less nervous this time!), through the forest, and into Grandma's kitchen. 'Grandma!' she shouted, holding up the notebook. Her grandmother's eyes filled with happy tears. 'You found it,' she whispered. 'Now sit down — I have SO many stories to tell you.' And that was the beginning of Maya and Grandma's greatest adventure of all: sharing their stories with each other. THE END — You got every word right! You're a true Word Detective!",
+    "good_score": "Maya hurried home to show Grandma the notebook. Together, they spent the whole evening reading through it and laughing at Grandma's old drawings. 'You're a brave explorer, just like I was,' said Grandma with a smile. THE END — Great job! You figured out most of the words!",
+    "okay_score": "Maya made it home and showed Grandma the notebook. 'I got a little lost with some of the words along the way,' Maya admitted. 'That's okay,' said Grandma. 'Exploring means trying, stumbling, and trying again. That's how you learn!' THE END — Nice effort! Every wrong answer taught you something new."
+  }
+}
