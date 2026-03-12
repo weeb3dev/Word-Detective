@@ -99,7 +99,7 @@ public class UIController : MonoBehaviour
         hintCounter.text = $"Hints: {dots}";
     }
 
-    public void ShowOutcome(string outcomeText, string type)
+    public void ShowOutcome(string outcomeText, string type, string transition = null, string learnNote = null)
     {
         if (storyText == null) return;
 
@@ -119,11 +119,17 @@ public class UIController : MonoBehaviour
             _         => "",
         };
 
+        string extra = "";
+        if (type == "correct" && !string.IsNullOrEmpty(transition))
+            extra = $"\n\n<size=36><color=#CCCCCC>{transition}</color></size>";
+        else if (!string.IsNullOrEmpty(learnNote))
+            extra = $"\n\n<size=36><i><color=#CCCCCC>{learnNote}</color></i></size>";
+
         string prompt = type == "wrong"
             ? "\n\n<size=36><color=#AAAAAA>Lift both pieces to try again!</color></size>"
             : "\n\n<size=36><color=#AAAAAA>Lift both pieces to continue \u2192</color></size>";
 
-        storyText.text = $"{colorTag}{badge}{outcomeText}</color>{prompt}";
+        storyText.text = $"{colorTag}{badge}{outcomeText}</color>{extra}{prompt}";
     }
 
     public void ShowDisagreement()
@@ -171,6 +177,15 @@ public class UIController : MonoBehaviour
             if (wordLabels[i] != null)
                 wordLabels[i].text = "";
         }
+    }
+
+    public void HideHint()
+    {
+        if (_hideHintCoroutine != null)
+            StopCoroutine(_hideHintCoroutine);
+        _hideHintCoroutine = null;
+        if (hintPanel != null)
+            hintPanel.SetActive(false);
     }
 
     private IEnumerator HideHintAfterDelay()

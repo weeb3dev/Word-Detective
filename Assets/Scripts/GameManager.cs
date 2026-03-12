@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
         wandHandler.SetBudget(storyEngine.GetHintBudget());
 
         pieceHandler.OnWandPlaced += HandleWandPlaced;
+        pieceHandler.OnWandLifted += HandleWandLifted;
         pieceHandler.OnPlayerZoneChanged += HandlePlayerZoneChanged;
         pieceHandler.OnPlayerPieceLifted += HandlePlayerPieceLifted;
 
@@ -45,6 +46,7 @@ public class GameManager : MonoBehaviour
         if (pieceHandler != null)
         {
             pieceHandler.OnWandPlaced -= HandleWandPlaced;
+            pieceHandler.OnWandLifted -= HandleWandLifted;
             pieceHandler.OnPlayerZoneChanged -= HandlePlayerZoneChanged;
             pieceHandler.OnPlayerPieceLifted -= HandlePlayerPieceLifted;
         }
@@ -90,6 +92,7 @@ public class GameManager : MonoBehaviour
                 zoneHighlighter.ClearAll();
                 agreementChecker.Reset();
                 uiController.DisplayScene(storyEngine.GetCurrentScene());
+                uiController.UpdateHintCounter(wandHandler.GetRemainingHints());
                 _introCoroutine = StartCoroutine(IntroDelayRoutine());
                 break;
 
@@ -121,6 +124,12 @@ public class GameManager : MonoBehaviour
     {
         if (_currentState == GameState.Playing)
             wandHandler.RevealHint(zoneIndex);
+    }
+
+    private void HandleWandLifted()
+    {
+        if (_currentState == GameState.Playing || _currentState == GameState.Resolving)
+            uiController.HideHint();
     }
 
     private void HandlePlayerZoneChanged(int player, int zone, bool isTouched)
@@ -169,7 +178,7 @@ public class GameManager : MonoBehaviour
 
         _lastResultType = option.type;
         scoreManager.RecordResult(option.type);
-        uiController.ShowOutcome(option.outcome, option.type);
+        uiController.ShowOutcome(option.outcome, option.type, option.transition, option.learn_note);
 
         ChangeState(GameState.Resolving);
     }

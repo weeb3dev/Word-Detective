@@ -17,6 +17,7 @@ public class PieceHandler : MonoBehaviour
     [SerializeField] private bool debugLogging = true;
 
     public event Action<int> OnWandPlaced;
+    public event Action OnWandLifted;
     public event Action<int, int, bool> OnPlayerZoneChanged;
     public event Action<int> OnPlayerPieceLifted;
 
@@ -28,6 +29,7 @@ public class PieceHandler : MonoBehaviour
     }
 
     private readonly Dictionary<int, TrackedContact> _tracked = new();
+    private int _activeWandContactId = -1;
 
     private void Update()
     {
@@ -54,15 +56,30 @@ public class PieceHandler : MonoBehaviour
 
     private void HandleWand(BoardContact contact)
     {
-        if (contact.phase != BoardContactPhase.Began)
-            return;
+        switch (contact.phase)
+        {
+            case BoardContactPhase.Began:
+            {
+                int zone = zoneDetector.GetZone(contact.screenPosition);
+                if (zone < 0) return;
+                _activeWandContactId = contact.contactId;
+                if (debugLogging) Debug.Log($"[PieceHandler] Wand placed in zone {zone}");
+                OnWandPlaced?.Invoke(zone);
+                break;
+            }
 
-        int zone = zoneDetector.GetZone(contact.screenPosition);
-        if (zone < 0)
-            return;
-
-        if (debugLogging) Debug.Log($"[PieceHandler] Wand placed in zone {zone}");
-        OnWandPlaced?.Invoke(zone);
+            case BoardContactPhase.Ended:
+            case BoardContactPhase.Canceled:
+            {
+                if (contact.contactId == _activeWandContactId)
+                {
+                    _activeWandContactId = -1;
+                    if (debugLogging) Debug.Log("[PieceHandler] Wand lifted");
+                    OnWandLifted?.Invoke();
+                }
+                break;
+            }
+        }
     }
 
     private void HandlePlayerPiece(BoardContact contact, int player)
