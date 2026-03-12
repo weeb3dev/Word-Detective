@@ -85,6 +85,8 @@ public static class WordDetectiveSceneSetup
         rt.anchoredPosition = new Vector2(0f, 540f);
         rt.sizeDelta = new Vector2(1600f, 500f);
 
+        go.AddComponent<CanvasGroup>();
+
         var tmp = go.AddComponent<TextMeshProUGUI>();
         tmp.text = "Story text will appear here...";
         tmp.fontSize = 48;
@@ -192,6 +194,9 @@ public static class WordDetectiveSceneSetup
         var agreementChecker = gameController.AddComponent<AgreementChecker>();
         var wandHandler = gameController.AddComponent<WandHandler>();
         var scoreManager = gameController.AddComponent<ScoreManager>();
+        var interactionLogger = gameController.AddComponent<InteractionLogger>();
+        gameController.AddComponent<AudioSource>();
+        var sfxManager = gameController.AddComponent<SFXManager>();
         var gameManager = gameController.AddComponent<GameManager>();
 
         var storyAsset = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Data/Stories/brave_explorer.json");
@@ -233,7 +238,10 @@ public static class WordDetectiveSceneSetup
 
         var storyTextObj = canvasRT.Find("StoryText");
         if (storyTextObj != null)
+        {
             ucSO.FindProperty("storyText").objectReferenceValue = storyTextObj.GetComponent<TextMeshProUGUI>();
+            ucSO.FindProperty("storyTextCanvasGroup").objectReferenceValue = storyTextObj.GetComponent<CanvasGroup>();
+        }
 
         var wordLabelsProperty = ucSO.FindProperty("wordLabels");
         wordLabelsProperty.arraySize = 3;
@@ -298,9 +306,11 @@ public static class WordDetectiveSceneSetup
         gmSO.FindProperty("uiController").objectReferenceValue = uiController;
         gmSO.FindProperty("wandHandler").objectReferenceValue = wandHandler;
         gmSO.FindProperty("scoreManager").objectReferenceValue = scoreManager;
+        gmSO.FindProperty("logger").objectReferenceValue = interactionLogger;
+        gmSO.FindProperty("sfxManager").objectReferenceValue = sfxManager;
         gmSO.ApplyModifiedPropertiesWithoutUndo();
 
-        Debug.Log("[SceneSetup] GameController wired: PieceHandler, ZoneHighlighter, StoryEngine, UIController, AgreementChecker, WandHandler, ScoreManager, GameManager");
+        Debug.Log("[SceneSetup] GameController wired: PieceHandler, ZoneHighlighter, StoryEngine, UIController, AgreementChecker, WandHandler, ScoreManager, InteractionLogger, SFXManager, GameManager");
     }
 
     private static void CreateHintPanel(RectTransform parent)

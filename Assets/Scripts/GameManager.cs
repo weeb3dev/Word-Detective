@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UIController uiController;
     [SerializeField] private WandHandler wandHandler;
     [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private InteractionLogger logger;
+    [SerializeField] private SFXManager sfxManager;
 
     [Header("Timing")]
     [SerializeField] private float introDelay = 2f;
@@ -22,8 +24,15 @@ public class GameManager : MonoBehaviour
     private bool _player1Lifted;
     private bool _player2Lifted;
     private Coroutine _introCoroutine;
+    private bool[] _prevTouched = { false, false, false };
 
     public GameState CurrentState => _currentState;
+
+    private (string storyId, int scene, int grade) StoryContext()
+    {
+        var d = storyEngine.GetStoryData();
+        return (d?.id ?? "", storyEngine.GetCurrentSceneNumber(), d?.grade ?? 0);
+    }
 
     private void Start()
     {
@@ -122,8 +131,14 @@ public class GameManager : MonoBehaviour
 
     private void HandleWandPlaced(int zoneIndex)
     {
-        if (_currentState == GameState.Playing)
-            wandHandler.RevealHint(zoneIndex);
+        if (_currentState != GameState.Playing) return;
+
+        wandHandler.RevealHint(zoneIndex);
+        sfxManager?.PlayHintRevealed();
+
+        var opt = storyEngine.GetOption(zoneIndex);
+        var ctx = StoryContext();
+        logger?.LogHintReveal(zoneIndex, opt?.word ?? "", pieceHandler.WandGlyphId, ctx.storyId, ctx.scene, ctx.grade);
     }
 
     private void HandleWandLifted()
@@ -141,8 +156,20 @@ public class GameManager : MonoBehaviour
                 break;
 
             case GameState.Playing:
+                if (zone >= 0)
+                    sfxManager?.PlayPiecePlaced();
+
                 agreementChecker.SetPlayerZone(player, zone, isTouched);
                 agreementChecker.CheckAgreement();
+
+                var opt = storyEngine.GetOption(zone);
+                var ctx = StoryContext();
+                int gid = player == 1 ? pieceHandler.Player1GlyphId : pieceHandler.Player2GlyphId;
+                logger?.LogZoneEnter(player, zone, opt?.word ?? "", isTouched, gid, ctx.storyId, ctx.scene, ctx.grade);
+
+                if (!isTouched && _prevTouched[player])
+                    logger?.LogCommit(player, zone, opt?.word ?? "", gid, ctx.storyId, ctx.scene, ctx.grade);
+                _prevTouched[player] = isTouched;
                 break;
 
             case GameState.GameComplete:
@@ -178,6 +205,19 @@ public class GameManager : MonoBehaviour
 
         _lastResultType = option.type;
         scoreManager.RecordResult(option.type);
+
+        sfxManager?.PlayAgreement();
+        switch (option.type)
+        {
+            case "correct": sfxManager?.PlayCorrectAnswer(); break;
+            case "close":   sfxManager?.PlayCloseAnswer();   break;
+            case "wrong":   sfxManager?.PlayWrongAnswer();   break;
+        }
+
+        var ctx = StoryContext();
+        logger?.LogAgreement(zoneIndex, option.word, ctx.storyId, ctx.scene, ctx.grade);
+        logger?.LogResult(option.word, option.type, ctx.storyId, ctx.scene, ctx.grade);
+
         uiController.ShowOutcome(option.outcome, option.type, option.transition, option.learn_note);
 
         ChangeState(GameState.Resolving);
@@ -186,6 +226,13 @@ public class GameManager : MonoBehaviour
     private void HandleDisagreement()
     {
         if (_currentState != GameState.Playing) return;
+
+        sfxManager?.PlayDisagreement();
+        zoneHighlighter.FlashDisagreement();
+
+        var ctx = StoryContext();
+        logger?.LogDisagreement(ctx.storyId, ctx.scene, ctx.grade);
+
         uiController.ShowDisagreement();
     }
 
@@ -203,6 +250,7 @@ public class GameManager : MonoBehaviour
         }
 
         storyEngine.AdvanceScene();
+        sfxManager?.PlaySceneAdvance();
 
         if (storyEngine.IsStoryComplete())
             ChangeState(GameState.GameComplete);

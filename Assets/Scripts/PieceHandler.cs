@@ -28,6 +28,10 @@ public class PieceHandler : MonoBehaviour
         public int player;
     }
 
+    public int WandGlyphId => wandGlyphId;
+    public int Player1GlyphId => player1GlyphId;
+    public int Player2GlyphId => player2GlyphId;
+
     private readonly Dictionary<int, TrackedContact> _tracked = new();
     private int _activeWandContactId = -1;
 

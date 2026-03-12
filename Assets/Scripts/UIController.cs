@@ -6,6 +6,7 @@ public class UIController : MonoBehaviour
 {
     [Header("Story Display")]
     [SerializeField] private TMP_Text storyText;
+    [SerializeField] private CanvasGroup storyTextCanvasGroup;
 
     [Header("Word Zones")]
     [SerializeField] private TMP_Text[] wordLabels = new TMP_Text[3];
@@ -19,14 +20,21 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject hintPanel;
     [SerializeField] private TMP_Text hintText;
 
-    [Header("Settings")]
+    [Header("Animation Settings")]
+    [SerializeField] private float fadeInDuration = 0.3f;
     [SerializeField] private float hintDisplayDuration = 5f;
 
     private StoryEngine _storyEngine;
     private Coroutine _hideHintCoroutine;
+    private Coroutine _fadeCoroutine;
+    private Coroutine _shakeCoroutine;
+    private RectTransform _storyTextRT;
+    private Vector2 _storyTextBasePos;
 
     private void Start()
     {
+        CacheStoryTextRT();
+
         if (FindFirstObjectByType<GameManager>() != null) return;
 
         var engine = GetComponent<StoryEngine>();
@@ -39,6 +47,16 @@ public class UIController : MonoBehaviour
                 DisplayScene(scene);
                 UpdateHintCounter(engine.GetHintBudget());
             }
+        }
+    }
+
+    private void CacheStoryTextRT()
+    {
+        if (storyText != null)
+        {
+            _storyTextRT = storyText.GetComponent<RectTransform>();
+            if (_storyTextRT != null)
+                _storyTextBasePos = _storyTextRT.anchoredPosition;
         }
     }
 
@@ -55,8 +73,9 @@ public class UIController : MonoBehaviour
 
         string displayText = scene.intro_text + "\n\n" +
             scene.blank_text.Replace("{BLANK}", "<color=#FFD700>________</color>");
-        if (storyText != null)
-            storyText.text = displayText;
+
+        if (_storyEngine != null && sceneCounter != null)
+            sceneCounter.text = $"Scene {_storyEngine.GetCurrentSceneNumber()}/{_storyEngine.GetSceneCount()}";
 
         for (int i = 0; i < wordLabels.Length && i < scene.options.Length; i++)
         {
@@ -67,8 +86,7 @@ public class UIController : MonoBehaviour
             }
         }
 
-        if (_storyEngine != null && sceneCounter != null)
-            sceneCounter.text = $"Scene {_storyEngine.GetCurrentSceneNumber()}/{_storyEngine.GetSceneCount()}";
+        CrossfadeText(displayText);
     }
 
     public void ShowHint(string hint, int remainingHints)
@@ -129,7 +147,8 @@ public class UIController : MonoBehaviour
             ? "\n\n<size=36><color=#AAAAAA>Lift both pieces to try again!</color></size>"
             : "\n\n<size=36><color=#AAAAAA>Lift both pieces to continue \u2192</color></size>";
 
-        storyText.text = $"{colorTag}{badge}{outcomeText}</color>{extra}{prompt}";
+        string fullText = $"{colorTag}{badge}{outcomeText}</color>{extra}{prompt}";
+        FadeInText(fullText);
     }
 
     public void ShowDisagreement()
@@ -138,13 +157,17 @@ public class UIController : MonoBehaviour
 
         storyText.text = "<color=#FF9800><size=56>You picked different words!</size></color>" +
             "\n\n<size=44>Discuss and agree on the same word.</size>";
+
+        if (_shakeCoroutine != null)
+            StopCoroutine(_shakeCoroutine);
+        _shakeCoroutine = StartCoroutine(ShakeText());
     }
 
     public void ShowEnding(string endingText, int score, int totalScenes)
     {
         if (storyText == null) return;
 
-        storyText.text = $"<size=56><color=#FFD700>The End!</color></size>" +
+        string fullText = $"<size=56><color=#FFD700>The End!</color></size>" +
             $"\n\n{endingText}" +
             $"\n\n<size=44>Final Score: {score}</size>";
 
@@ -156,6 +179,8 @@ public class UIController : MonoBehaviour
 
         if (sceneCounter != null)
             sceneCounter.text = "Complete!";
+
+        FadeInText(fullText, 0.5f);
     }
 
     public void UpdateScore(int score)
@@ -177,6 +202,8 @@ public class UIController : MonoBehaviour
             if (wordLabels[i] != null)
                 wordLabels[i].text = "";
         }
+
+        SetAlpha(1f);
     }
 
     public void HideHint()
@@ -186,6 +213,110 @@ public class UIController : MonoBehaviour
         _hideHintCoroutine = null;
         if (hintPanel != null)
             hintPanel.SetActive(false);
+    }
+
+    // --- Animation Coroutines ---
+
+    private void FadeInText(string newText, float duration = -1f)
+    {
+        if (duration < 0f) duration = fadeInDuration;
+
+        if (storyTextCanvasGroup == null)
+        {
+            if (storyText != null) storyText.text = newText;
+            return;
+        }
+
+        if (_fadeCoroutine != null)
+            StopCoroutine(_fadeCoroutine);
+        _fadeCoroutine = StartCoroutine(FadeInRoutine(newText, duration));
+    }
+
+    private void CrossfadeText(string newText)
+    {
+        if (storyTextCanvasGroup == null)
+        {
+            if (storyText != null) storyText.text = newText;
+            return;
+        }
+
+        if (_fadeCoroutine != null)
+            StopCoroutine(_fadeCoroutine);
+        _fadeCoroutine = StartCoroutine(CrossfadeRoutine(newText));
+    }
+
+    private IEnumerator FadeInRoutine(string newText, float duration)
+    {
+        SetAlpha(0f);
+        if (storyText != null) storyText.text = newText;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            SetAlpha(Mathf.Clamp01(elapsed / duration));
+            yield return null;
+        }
+        SetAlpha(1f);
+        _fadeCoroutine = null;
+    }
+
+    private IEnumerator CrossfadeRoutine(string newText)
+    {
+        float halfDur = 0.15f;
+
+        float startAlpha = storyTextCanvasGroup != null ? storyTextCanvasGroup.alpha : 1f;
+        float elapsed = 0f;
+        while (elapsed < halfDur)
+        {
+            elapsed += Time.deltaTime;
+            SetAlpha(Mathf.Lerp(startAlpha, 0f, elapsed / halfDur));
+            yield return null;
+        }
+
+        if (storyText != null) storyText.text = newText;
+
+        elapsed = 0f;
+        while (elapsed < halfDur)
+        {
+            elapsed += Time.deltaTime;
+            SetAlpha(Mathf.Clamp01(elapsed / halfDur));
+            yield return null;
+        }
+        SetAlpha(1f);
+        _fadeCoroutine = null;
+    }
+
+    private IEnumerator ShakeText()
+    {
+        if (_storyTextRT == null)
+        {
+            _shakeCoroutine = null;
+            yield break;
+        }
+
+        float duration = 0.4f;
+        float magnitude = 8f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            float decay = 1f - t;
+            float offset = Mathf.Sin(t * Mathf.PI * 8f) * magnitude * decay;
+            _storyTextRT.anchoredPosition = _storyTextBasePos + new Vector2(offset, 0f);
+            yield return null;
+        }
+
+        _storyTextRT.anchoredPosition = _storyTextBasePos;
+        _shakeCoroutine = null;
+    }
+
+    private void SetAlpha(float alpha)
+    {
+        if (storyTextCanvasGroup != null)
+            storyTextCanvasGroup.alpha = alpha;
     }
 
     private IEnumerator HideHintAfterDelay()
