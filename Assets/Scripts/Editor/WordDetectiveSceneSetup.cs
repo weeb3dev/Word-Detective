@@ -47,6 +47,7 @@ public static class WordDetectiveSceneSetup
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(0.05f, 0.05f, 0.08f, 1f);
         cam.orthographic = true;
+        camGO.AddComponent<AudioListener>();
         camGO.tag = "MainCamera";
     }
 
@@ -310,7 +311,65 @@ public static class WordDetectiveSceneSetup
         gmSO.FindProperty("sfxManager").objectReferenceValue = sfxManager;
         gmSO.ApplyModifiedPropertiesWithoutUndo();
 
+        WireSFXClips(sfxManager);
+
         Debug.Log("[SceneSetup] GameController wired: PieceHandler, ZoneHighlighter, StoryEngine, UIController, AgreementChecker, WandHandler, ScoreManager, InteractionLogger, SFXManager, GameManager");
+    }
+
+    [MenuItem("Tools/Word Detective/Wire Audio Clips")]
+    public static void WireAudioClipsMenuItem()
+    {
+        var sfx = Object.FindFirstObjectByType<SFXManager>();
+        if (sfx == null)
+        {
+            Debug.LogError("[SceneSetup] No SFXManager found in scene. Run Create Scene first or add one manually.");
+            return;
+        }
+        WireSFXClips(sfx);
+        EditorUtility.SetDirty(sfx);
+        Debug.Log("[SceneSetup] Audio clips wired on SFXManager.");
+    }
+
+    private static void WireSFXClips(SFXManager sfx)
+    {
+        var so = new SerializedObject(sfx);
+
+        var clipMap = new (string property, string filePrefix)[]
+        {
+            ("piecePlaced",   "Soft_wooden_tap"),
+            ("hintRevealed",  "Short_magical_sparkl"),
+            ("agreement",     "a_ding_sound_like_wh"),
+            ("disagreement",  "Gentle_low-pitched_b"),
+            ("correctAnswer", "Short_cheerful_fanfa"),
+            ("closeAnswer",   "Uncertain_contemplat"),
+            ("wrongAnswer",   "Comical_cartoon_boin"),
+            ("sceneAdvance",  "flipping_from_one_pa"),
+        };
+
+        var guids = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Audio" });
+        int wired = 0;
+
+        foreach (var (property, prefix) in clipMap)
+        {
+            foreach (var guid in guids)
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var fileName = System.IO.Path.GetFileNameWithoutExtension(path);
+                if (fileName.StartsWith(prefix))
+                {
+                    var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                    if (clip != null)
+                    {
+                        so.FindProperty(property).objectReferenceValue = clip;
+                        wired++;
+                    }
+                    break;
+                }
+            }
+        }
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+        Debug.Log($"[SceneSetup] Wired {wired}/8 audio clips on SFXManager.");
     }
 
     private static void CreateHintPanel(RectTransform parent)
