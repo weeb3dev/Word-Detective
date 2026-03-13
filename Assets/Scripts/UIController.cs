@@ -82,7 +82,7 @@ public class UIController : MonoBehaviour
             if (wordLabels[i] != null)
             {
                 string word = scene.options[i].word;
-                wordLabels[i].text = char.ToUpper(word[0]) + word.Substring(1);
+                wordLabels[i].text = string.IsNullOrEmpty(word) ? "" : char.ToUpper(word[0]) + word.Substring(1);
             }
         }
 
@@ -204,6 +204,14 @@ public class UIController : MonoBehaviour
         }
 
         SetAlpha(1f);
+    }
+
+    public void ShowError(string message)
+    {
+        if (storyText != null)
+        {
+            storyText.text = $"<color=#F44336><size=56>Error</size></color>\n\n<size=40>{message}</size>";
+        }
     }
 
     public void HideHint()

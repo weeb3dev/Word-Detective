@@ -776,25 +776,30 @@ cat ~/Library/Application\ Support/DefaultCompany/WordDetective/interaction_log.
 
 Play through all 7 scenes of "The Brave Explorer" in the simulator. For EACH scene:
 
-- [ ] Intro text displays correctly
-- [ ] Blank text shows with gold "________"
-- [ ] All three words display in zones
-- [ ] Wand hint works for each word option
-- [ ] Hint counter decrements correctly
-- [ ] Player 1 (spoon) highlights blue
-- [ ] Player 2 (knife) highlights orange
-- [ ] Disagreement message appears when pieces in different zones
-- [ ] Agreement triggers when both pieces in same zone, both released
-- [ ] Correct outcome shows green
-- [ ] Close outcome shows yellow with learn_note
-- [ ] Wrong outcome shows red with learn_note and retry option
-- [ ] Lifting both pieces advances the scene (or retries on wrong)
-- [ ] Score updates correctly (+10 correct, +3 close, +0 wrong)
-- [ ] CSV log captures all events
+- [ yes] Intro text displays correctly
+- [ yes] Blank text shows with gold "________"
+- [ yes] All three words display in zones
+- [ yes] Wand hint works for each word option 
+- [ yes] Hint counter decrements correctly
+- [ yes] Player 1 (spoon) highlights blue
+- [ yes] Player 2 (knife) highlights orange
+- [ yes] Disagreement message appears when pieces in different zones
+- [ yes] Agreement triggers when both pieces in same zone, both released
+- [ yes] Correct outcome shows green
+- [ yes] Close outcome shows yellow with learn_note
+- [ yes] Wrong outcome shows red with learn_note and retry option
+- [ no] Lifting both pieces advances the scene (or retries on wrong) -- note: i don't have a way to pick up both pieces at the same time while in play mode but if I disable the board simulation then the scene advances as if the pieces were lifted. So the answer maybe yes actually. 
+- [ yes] Score updates correctly (+10 correct, +3 close, +0 wrong)
+- [ yes] CSV log captures all events
 
 After Scene 7:
-- [ ] Ending screen shows appropriate text based on score tier
-- [ ] Final score displays
+- [ yes] Ending screen shows appropriate text based on score tier
+- [ yes] Final score displays
+
+Additional Notes after playtest:
+- I noticed that ALL of the correct answers are on the left. I think we need to mix it up a bit. 
+- I noticed that when the agreement triggers when both pieces are in the same zone, the box turns green for both the wrong answers and almost answers. I think if they (both players) agree on a wrong answer the box should turn red, and if they agree on the almost answer the box should turn yellow. It should only turn green if they agree on the correct answer.
+
 
 **7.2** Edge case testing:
 
@@ -832,8 +837,8 @@ After Scene 7:
 
 ### Verification
 
-- [ ] Full 7-scene playthrough completes without errors
-- [ ] No console errors or warnings (yellow or red)
+- [ yes ] Full 7-scene playthrough completes without errors
+- [ yes ] No console errors or warnings (yellow or red)
 - [ ] CSV log is complete and correctly formatted
 - [ ] All edge cases handled gracefully
 
@@ -855,6 +860,8 @@ Record the screen while playing in the simulator. Show:
 4. **(2:30-3:30)** Scene 7 (the callback): Show "valuable" being correct this time (callback from Scene 1). Ending screen with score
 5. **(3:30-4:30)** Show the CSV log file briefly. Explain the "Cognitive Genome" data capture
 6. **(4:30-5:00)** Recap: collaborative play, physical pieces, vocabulary learning, interaction tracking
+
+I'll do this manually myself using the screen recording software on my laptop. However, you can create an outline and video script for my to follow / read off of. 
 
 **8.2** Write the README:
 

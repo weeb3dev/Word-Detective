@@ -37,6 +37,18 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         uiController.Init(storyEngine);
+
+        if (storyEngine.GetStoryData() == null)
+        {
+            Debug.LogError("[GameManager] Story failed to load. Game cannot start.");
+            if (uiController != null)
+            {
+                uiController.ShowError("Story failed to load.\nCheck that a story JSON is assigned to StoryEngine.");
+            }
+            enabled = false;
+            return;
+        }
+
         wandHandler.SetBudget(storyEngine.GetHintBudget());
 
         pieceHandler.OnWandPlaced += HandleWandPlaced;
@@ -240,6 +252,8 @@ public class GameManager : MonoBehaviour
     {
         agreementChecker.Reset();
         zoneHighlighter.ClearAll();
+        _prevTouched[1] = false;
+        _prevTouched[2] = false;
 
         if (_lastResultType == "wrong")
         {

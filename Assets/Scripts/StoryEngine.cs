@@ -34,8 +34,23 @@ public class StoryEngine : MonoBehaviour
             return;
         }
 
+        ShuffleAllSceneOptions();
+
         _currentSceneIndex = 0;
         Debug.Log($"[StoryEngine] Loaded '{_story.title}' — {_story.scenes.Length} scenes, hint budget {_story.hint_budget}");
+    }
+
+    private void ShuffleAllSceneOptions()
+    {
+        foreach (var scene in _story.scenes)
+        {
+            if (scene.options == null || scene.options.Length <= 1) continue;
+            for (int i = scene.options.Length - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (scene.options[i], scene.options[j]) = (scene.options[j], scene.options[i]);
+            }
+        }
     }
 
     public StoryData GetStoryData() => _story;

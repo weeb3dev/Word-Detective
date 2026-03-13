@@ -6,6 +6,7 @@ public class ZoneHighlighter : MonoBehaviour
 {
     [SerializeField] private Image[] zonePanels = new Image[3];
     [SerializeField] private PieceHandler pieceHandler;
+    [SerializeField] private StoryEngine storyEngine;
 
     [Header("Animation")]
     [SerializeField] private float animDuration = 0.25f;
@@ -14,10 +15,14 @@ public class ZoneHighlighter : MonoBehaviour
 
     private static readonly Color Player1Color = new Color(0.3f, 0.5f, 1.0f);
     private static readonly Color Player2Color = new Color(1.0f, 0.6f, 0.2f);
-    private static readonly Color AgreementColor = new Color(0.2f, 0.9f, 0.3f);
+    private static readonly Color AgreementCorrectColor = new Color(0.2f, 0.9f, 0.3f);
+    private static readonly Color AgreementCloseColor = new Color(1f, 0.76f, 0.03f);
+    private static readonly Color AgreementWrongColor = new Color(0.96f, 0.26f, 0.21f);
     private static readonly Color DefaultColor = new Color(0.15f, 0.15f, 0.18f, 1f);
     private static readonly Color DisagreementFlash = new Color(1f, 0.2f, 0.2f, 0.8f);
     private static readonly Color GoldFlash = new Color(1f, 0.84f, 0f, 0.9f);
+    private static readonly Color AmberFlash = new Color(1f, 0.76f, 0.03f, 0.9f);
+    private static readonly Color RedFlash = new Color(0.96f, 0.26f, 0.21f, 0.9f);
 
     private const float AlphaThinking = 0.3f;
     private const float AlphaCommitted = 0.7f;
@@ -160,7 +165,7 @@ public class ZoneHighlighter : MonoBehaviour
 
             case AnimationType.Agreement:
                 _colorCoroutines[zoneIndex] = StartCoroutine(
-                    FlashThenSettle(zoneIndex, GoldFlash, targetColor, 0.3f));
+                    FlashThenSettle(zoneIndex, GetAgreementFlashForZone(zoneIndex), targetColor, 0.3f));
                 _scaleCoroutines[zoneIndex] = StartCoroutine(
                     PulseScale(zoneIndex, 1.12f, 0.4f));
                 break;
@@ -180,6 +185,32 @@ public class ZoneHighlighter : MonoBehaviour
         }
     }
 
+    private Color GetAgreementColorForZone(int zoneIndex)
+    {
+        if (storyEngine == null) return AgreementCorrectColor;
+        var option = storyEngine.GetOption(zoneIndex);
+        if (option == null) return AgreementCorrectColor;
+        return option.type switch
+        {
+            "close" => AgreementCloseColor,
+            "wrong" => AgreementWrongColor,
+            _ => AgreementCorrectColor,
+        };
+    }
+
+    private Color GetAgreementFlashForZone(int zoneIndex)
+    {
+        if (storyEngine == null) return GoldFlash;
+        var option = storyEngine.GetOption(zoneIndex);
+        if (option == null) return GoldFlash;
+        return option.type switch
+        {
+            "close" => AmberFlash,
+            "wrong" => RedFlash,
+            _ => GoldFlash,
+        };
+    }
+
     private Color ComputeTargetColor(int zoneIndex, out bool isAgreement)
     {
         isAgreement = false;
@@ -189,7 +220,7 @@ public class ZoneHighlighter : MonoBehaviour
         if (p1Here && p2Here && !_p1.isTouched && !_p2.isTouched)
         {
             isAgreement = true;
-            return WithAlpha(AgreementColor, 0.85f);
+            return WithAlpha(GetAgreementColorForZone(zoneIndex), 0.85f);
         }
 
         if (p1Here && p2Here)

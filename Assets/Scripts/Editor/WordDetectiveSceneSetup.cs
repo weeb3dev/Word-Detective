@@ -219,6 +219,7 @@ public static class WordDetectiveSceneSetup
 
         var zhSO = new SerializedObject(zoneHighlighter);
         zhSO.FindProperty("pieceHandler").objectReferenceValue = pieceHandler;
+        zhSO.FindProperty("storyEngine").objectReferenceValue = storyEngine;
 
         var zonePanelsProperty = zhSO.FindProperty("zonePanels");
         string[] zoneNames = { "ZoneA", "ZoneB", "ZoneC" };
